@@ -1,0 +1,14 @@
+[project]
+name = "discord-ringfit-tracking-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "discord-py>=2.6.4",
+    "google-auth>=2.48.0",
+    "google-genai>=1.62.0",
+    "gspread>=6.2.1",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+]

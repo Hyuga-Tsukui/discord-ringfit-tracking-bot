@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: '.*\.(yaml|yml|json|env)$'
+    age: "age16nrdjs34r44lyllnhdap58y49pd0swsajxldwhx2mzapkx9hudxqf2u333"
