@@ -45,24 +45,6 @@ intents.message_content = True
 client = discord.Client(intents=intents)
 
 
-def extract_any_text(resp) -> str:
-    logger.info("start extract_any_text")
-    t = (getattr(resp, "text", None) or "").strip()
-    if t:
-        return t
-    cands = getattr(resp, "candidates", None) or []
-    if not cands:
-        return ""
-    content = getattr(cands[0], "content", None)
-    parts = getattr(content, "parts", None) or []
-    texts = []
-    for p in parts:
-        pt = (getattr(p, "text", None) or "").strip()
-        if pt:
-            texts.append(pt)
-    return "\n".join(texts).strip()
-
-
 def call_gemini_with_retry(image_bytes, ct, retries=3):
     logger.info("start call_gemini_with_retry")
     for i in range(retries):
