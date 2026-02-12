@@ -30,11 +30,13 @@ def write_record(json_data: dict):
 
     today = datetime.date.today().strftime("%Y-%m-%d")
 
+    activity_seconds = json_data.get("activity_seconds")
     row = [
         today,
-        json_data.get("activity_seconds"),
+        activity_seconds,
         json_data.get("calories_kcal"),
         json_data.get("distance_km"),
+        (activity_seconds / 86400 if activity_seconds is not None else None),
     ]
     sheet.append_row(row)
 
